@@ -10,6 +10,7 @@ const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
 const SentenceList = lazy(() => import('./pages/SentenceList'));
 const PlayHub = lazy(() => import('./pages/playhub/PlayHub'));
 const SentenceBuilder = lazy(() => import('./pages/playhub/games/SentenceBuilder'));
+const StandaloneGamePage = lazy(() => import('./pages/playhub/StandaloneGamePage'));
 
 function App() {
   const location = useLocation();
@@ -19,6 +20,7 @@ function App() {
     location.pathname === '/adventure-map' ||
     location.pathname === '/play' ||
     location.pathname === '/play/sentence-builder' ||
+    location.pathname.startsWith('/play/') ||
     location.pathname.startsWith('/sentence-list/');
 
   return (
@@ -35,6 +37,10 @@ function App() {
               <Route path="/adventure-map" element={<AdventureMap />} />
               <Route path="/play" element={<PlayHub />} />
               <Route path="/play/sentence-builder" element={<SentenceBuilder />} />
+              {/* Standalone games — rendered by StandaloneGamePage which
+                  reads :gameKey and either renders the game or shows a
+                  "coming soon / not yet implemented" fallback. */}
+              <Route path="/play/:gameKey" element={<StandaloneGamePage />} />
               <Route path="/sentence-list/:lessonMasterId" element={<SentenceList />} />
             </Route>
           </Routes>

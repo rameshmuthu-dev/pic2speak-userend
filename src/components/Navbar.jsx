@@ -385,7 +385,7 @@ const Navbar = ({ languageSelector = null }) => {
     if (id === 'more') setShowMobileMore(true);
   };
 
-  const isPlayActive = location.pathname === '/play';
+  const isPlayActive = location.pathname.startsWith('/play');
   const isMapActive = location.pathname === '/adventure-map' || location.pathname.startsWith('/sentence-list');
 
   return (
@@ -469,7 +469,7 @@ const Navbar = ({ languageSelector = null }) => {
                   <span className="text-base">🗺️</span><span className="truncate">{mapTitle}</span>
                 </button>
                 {SHELL_NAV_ITEMS.map((navItem, i) => {
-                  const isItemActive = navItem.path && location.pathname === navItem.path;
+                  const isItemActive = navItem.path && location.pathname.startsWith(navItem.path);
                   return (
                     <button key={i} onClick={() => { if (navItem.path) navigate(navItem.path); }} className={`w-full flex items-center gap-3 px-3 py-2 shell-short-tight font-semibold rounded-xl transition-colors text-[13px] text-left cursor-pointer ${isItemActive ? 'bg-cyan-950/80 text-cyan-300 border-l-4 border-cyan-400' : 'text-slate-300 hover:bg-[#121629] hover:text-cyan-400'}`}>
                       <span className="text-base">{navItem.icon}</span><span>{navItem.label}</span>
